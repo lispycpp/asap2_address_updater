@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "cmake-debug->run",
+            "type": "cppvsdbg",
+            "preLaunchTask": "cmake-debug",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "${env:PATH}"
+                }
+            ],
+            "symbolOptions": {
+                "searchPaths": [],
+                "searchMicrosoftSymbolServer": false
+            },
+            "sourceFileMap": {},
+            "visualizerFile": "",
+            "cwd": "${workspaceFolder}/build/bin/Debug",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/Debug/asap2_address_updater.exe",
+            "args": [],
+            "stopAtEntry": false
+        },
+        {
+            "name": "cmake-release->run",
+            "type": "cppvsdbg",
+            "preLaunchTask": "cmake-release",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "${env:PATH}"
+                }
+            ],
+            "symbolOptions": {
+                "searchPaths": [],
+                "searchMicrosoftSymbolServer": false
+            },
+            "sourceFileMap": {},
+            "visualizerFile": "",
+            "cwd": "${workspaceFolder}/build/bin/Release",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/Release/asap2_address_updater.exe",
+            "args": [],
+            "stopAtEntry": false
+        }
+    ]
+}

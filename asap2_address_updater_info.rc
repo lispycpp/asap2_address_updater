@@ -1,0 +1,56 @@
+#include <Winver.h>
+
+#pragma code_page(65001)
+
+#define MAJOR 0
+#define MINOR 0
+#define BUILD 0
+#define PRIVATE 0
+
+
+#define VER_FILEVERSION MAJOR,MINOR,BUILD,PRIVATE
+// #define VER_FILEVERSION_STR "0,0,0,0\0"
+
+#define VER_PRODUCTVERSION MAJOR,MINOR,BUILD,PRIVATE
+// #define VER_PRODUCTVERSION_STR "0,0,0,0\0"
+
+#ifndef DEBUG
+#define VER_DEBUG 0
+#else
+#define VER_DEBUG VS_FF_DEBUG
+#endif
+
+// MAINICON ICON "images/ico.ico" // app 图标
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     VER_FILEVERSION // 文件版本
+PRODUCTVERSION  VER_PRODUCTVERSION // 产品版本
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       (VER_DEBUG) // 文件属性
+FILEOS          VOS__WINDOWS32
+FILETYPE        VFT_DLL // 文件类型：VFT_APP -> app; VFT_DLL -> dll
+FILESUBTYPE     VFT2_UNKNOWN
+{
+    BLOCK "StringFileInfo"
+    {
+        BLOCK "080404B0" // 0409 -> 美国英语, 0809 -> 英国英语, 0804 -> 简体中文; 0000 -> 7位ASCII, 04B0 -> Unicode
+        {
+            VALUE "CompanyName",        "" // 公司
+            VALUE "FileDescription",    "asap2_address_updater" // 文件说明
+            // VALUE "FileVersion",        VER_FILEVERSION_STR // 文件版本：FILEVERSION 的字符串形式，注意加 '\0'
+            VALUE "InternalName",       "asap2_address_updater" // 内部名称
+            VALUE "LegalCopyright",     "Copyright © HANZE. All rights reserved." // 版权
+            // VALUE "LegalTrademarks", "" // 合法商标
+            VALUE "OriginalFilename",   "asap2_address_updater.exe" // 原始文件名
+            // VALUE "PrivateBuild"     "" // 专用版本
+            VALUE "ProductName",        "asap2_address_updater" // 产品名称
+            // VALUE "ProductVersion",     VER_PRODUCTVERSION_STR // 产品版本：PRODUCTVERSION 的字符串形式，注意加 '\0'
+            // VALUE "SpecialBuild",    "" // 特殊版本
+        }
+    }
+
+    BLOCK "VarFileInfo"
+    {
+        VALUE "Translation", 0x0804, 0x04B0 // 0x0409 -> 美国英语, 0x0809 -> 英国英语, 0x0804 -> 简体中文; 0x0000 -> 7位ASCII, 0x04B0 -> Unicode
+    }
+}
